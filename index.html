@@ -1,25 +1,52 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test</title>
-<style>body{font-family:Arial;background:#fff7ed;margin:0}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;font-size:22px}.box{max-width:400px;margin:15px auto;background:#fff;padding:16px;border-radius:12px}button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}.blue{background:#2563eb}.grey{background:#64748b}.green{background:#16a34a}.item{background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.hide{display:none}input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}</style></head>
-<body><div class="top">🍽️ MENU - TEST</div>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu - Ek Link Sab Restaurant</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff7ed}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;font-size:22px;font-weight:bold}.box{max-width:430px;margin:14px auto;background:#fff;padding:16px;border-radius:14px;box-shadow:0 4px 20px #0001}select,input{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}button{width:100%;padding:14px;background:#ea580c;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;margin:6px 0}button.green{background:#16a34a}button.grey{background:#64748b}button.blue{background:#2563eb}button.smallbtn{width:auto;padding:7px 14px;font-size:14px}.item{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.small{font-size:13px;color:#666}.hide{display:none}.center{text-align:center}</style></head>
+<body><div class="top">🍽️ <span id="topName">MENU</span><div style="font-size:12px;font-weight:normal">Ek Link - Kitne Bhi Restaurant</div></div>
 
-<div class="box" id="page1">
-<h2 id="rname">Rohit Restaurant</h2>
-<select id="sel" onchange="changeR()"><option value="rohit">Rohit Restaurant</option><option value="sharma">Sharma Dhaba</option><option value="gupta">Gupta Restaurant</option></select>
-<div id="list"></div>
-<button class="blue" onclick="go2()">➕ APNA RESTAURANT JODO - CLICK KARO</button>
-<button class="grey" onclick="go3()">MALIK HO? LOGIN KARO</button>
+<div class="box" id="custBox">
+<label class="small"><b>Restaurant Chunno:</b></label>
+<select id="restSelect" onchange="changeRest()"></select>
+<h2 id="custName" style="margin:8px 0 2px"></h2><p class="small">Menu se chunno, WhatsApp pe order jayega.</p>
+<div id="custList"></div>
+<div id="cartBox" class="hide"><hr><b>🛒 Tumhara Order:</b><div id="cartList" class="small"></div><b id="total"></b><br><br><button class="green" onclick="orderWA()">WHATSAPP PE ORDER BHEJO</button></div>
+<hr>
+<button class="blue" onclick="showSignup()">➕ APNA RESTAURANT JODO</button>
+<button class="grey" onclick="showLogin()">MALIK HO? LOGIN KARO →</button>
 </div>
 
-<div class="box hide" id="page2"><h2>Naya Restaurant Jodo</h2><input placeholder="Naam - Patel Dhaba"><input placeholder="ID - patel"><button class="blue" onclick="alert('Ban gaya! Abhi test hai')">BANAO</button><button class="grey" onclick="go1()">WAPAS</button></div>
+<div class="box hide" id="signupBox"><h2 class="center" style="margin:0">Apna Restaurant Jodo</h2>
+<input id="sName" placeholder="Restaurant Naam - Khan Dhaba">
+<input id="sId" placeholder="ID - khan">
+<input id="sWa" placeholder="WhatsApp - 919876543210">
+<input id="sPass" type="password" placeholder="Password">
+<button class="blue" onclick="signup()">MERA RESTAURANT BANAO</button>
+<button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
 
-<div class="box hide" id="page3"><h2>Malik Login</h2><input placeholder="ID"><input placeholder="Password"><button class="green" onclick="alert('Login ho gaya!')">LOGIN</button><button class="grey" onclick="go1()">WAPAS</button></div>
+<div class="box hide" id="loginBox"><h2 class="center" style="margin:0">Malik Login</h2><input id="uid" placeholder="ID"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
+
+<div class="box hide" id="mainBox"><div style="display:flex;justify-content:space-between"><div><b id="rName" style="font-size:20px"></b><br><span class="small" id="rIdShow"></span></div><button class="smallbtn grey" onclick="logout()">Logout</button></div><hr><div id="menuList"></div><h3>➕ Naya Item Jodo</h3><input id="nName" placeholder="Naam"><input id="nPrice" type="number" placeholder="Daam"><input id="nDesc" placeholder="Detail"><button class="green" onclick="addItem()">JODO</button><button class="grey" onclick="showCustomer()">Customer Menu Dekho</button></div>
 
 <script>
-function go1(){document.getElementById('page1').classList.remove('hide');document.getElementById('page2').classList.add('hide');document.getElementById('page3').classList.add('hide');}
-function go2(){document.getElementById('page1').classList.add('hide');document.getElementById('page2').classList.remove('hide');document.getElementById('page3').classList.add('hide');}
-function go3(){document.getElementById('page1').classList.add('hide');document.getElementById('page2').classList.add('hide');document.getElementById('page3').classList.remove('hide');}
-var data={rohit:["Paneer Butter Masala - ₹180","Chicken Curry - ₹240"],sharma:["Dal Fry - ₹120","Aloo Paratha - ₹80"],gupta:["Chole Bhature - ₹110"]};
-function changeR(){var v=document.getElementById('sel').value;var names={rohit:"Rohit Restaurant",sharma:"Sharma Dhaba",gupta:"Gupta Restaurant"};document.getElementById('rname').innerText=names[v];var h="";for(var i=0;i<data[v].length;i++){h+='<div class="item">'+data[v][i]+'</div>';}document.getElementById('list').innerHTML=h;}
-changeR();
+var defaultMenus={rohit:{name:"Rohit Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Paneer Butter Masala",p:180,d:"Creamy"},{n:"Chicken Curry",p:240,d:"Spicy"}]},sharma:{name:"Sharma Dhaba",wa:"919000000000",pass:"1234",items:[{n:"Dal Fry",p:120,d:"Desi Ghee"}]},gupta:{name:"Gupta Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Chole Bhature",p:110,d:"Delhi Style"}]}};
+var menus=JSON.parse(JSON.stringify(defaultMenus));
+try{var s=localStorage.getItem('menus_final_v7'); if(s){var t=JSON.parse(s); if(t && Object.keys(t).length>0){menus=t;}}}catch(e){}
+var cart=[]; var currentUser=null; var custId='rohit';
+function save(){try{localStorage.setItem('menus_final_v7',JSON.stringify(menus));}catch(e){} refreshSelect();}
+function refreshSelect(){var sel=document.getElementById('restSelect'); sel.innerHTML=""; for(var k in menus){var o=document.createElement('option'); o.value=k; o.text=menus[k].name; sel.appendChild(o);} sel.value=custId;}
+function changeRest(){custId=document.getElementById('restSelect').value; cart=[]; showCust();}
+function showCustomer(){document.getElementById('custBox').classList.remove('hide');document.getElementById('loginBox').classList.add('hide');document.getElementById('signupBox').classList.add('hide');document.getElementById('mainBox').classList.add('hide');showCust();}
+function showLogin(){document.getElementById('custBox').classList.add('hide');document.getElementById('loginBox').classList.remove('hide');document.getElementById('signupBox').classList.add('hide');document.getElementById('mainBox').classList.add('hide');}
+function showSignup(){document.getElementById('custBox').classList.add('hide');document.getElementById('loginBox').classList.add('hide');document.getElementById('signupBox').classList.remove('hide');document.getElementById('mainBox').classList.add('hide');}
+function signup(){var name=document.getElementById('sName').value.trim();var id=document.getElementById('sId').value.toLowerCase().trim();var wa=document.getElementById('sWa').value.trim();var ps=document.getElementById('sPass').value.trim();if(!name||!id||!ps){alert("Naam, ID, Password likho");return;}if(menus[id]){alert("Ye ID pehle se hai");return;}menus[id]={name:name,wa:wa||"919000000000",pass:ps,items:[{n:"Sample Item - Delete Karke Apna Jodo",p:99,d:"Apna Menu"}]};save();custId=id;currentUser=id;alert("Ho gaya! "+name+" ban gaya, ab apna Menu jodo");document.getElementById('custBox').classList.add('hide');document.getElementById('loginBox').classList.add('hide');document.getElementById('signupBox').classList.add('hide');document.getElementById('mainBox').classList.remove('hide');showMenu();}
+function showCust(){var m=menus[custId]; if(!m){custId=Object.keys(menus)[0]; m=menus[custId];} refreshSelect(); document.getElementById('topName').innerText=m.name.toUpperCase();document.getElementById('custName').innerText=m.name;var h="";for(var i=0;i<m.items.length;i++){var it=m.items[i]; h+='<div class="item"><div><b>'+it.n+'</b><br><span class="small">'+it.d+'</span></div><div style="text-align:right"><b>₹'+it.p+'</b><br><button class="smallbtn" onclick="addCart('+i+')">ADD +</button></div></div>';}document.getElementById('custList').innerHTML=h;updateCart();}
+function addCart(i){cart.push(menus[custId].items[i]);updateCart();}
+function updateCart(){if(cart.length==0){document.getElementById('cartBox').classList.add('hide');return;}document.getElementById('cartBox').classList.remove('hide');var t=0,txt="";for(var i=0;i<cart.length;i++){t+=cart[i].p;txt+='• '+cart[i].n+' - ₹'+cart[i].p+'<br>';}document.getElementById('cartList').innerHTML=txt;document.getElementById('total').innerText="Total: ₹"+t;}
+function orderWA(){var m=menus[custId];var t=0,msg="Namaste "+m.name+"! Order:%0A";for(var i=0;i<cart.length;i++){t+=cart[i].p;msg+='• '+cart[i].n+' - ₹'+cart[i].p+'%0A';}msg+='Total: ₹'+t;window.open("https://wa.me/"+m.wa+"?text="+msg,"_blank");}
+function login(){var u=document.getElementById('uid').value.toLowerCase().trim();var p=document.getElementById('pass').value.trim();if(!menus[u]){alert("ID nahi mili, pehle Signup karo");return;}if(menus[u].pass!==p){alert("Galat Password");return;}currentUser=u;custId=u;document.getElementById('custBox').classList.add('hide');document.getElementById('loginBox').classList.add('hide');document.getElementById('signupBox').classList.add('hide');document.getElementById('mainBox').classList.remove('hide');showMenu();}
+function showMenu(){var r=menus[currentUser];document.getElementById('rName').innerText=r.name;document.getElementById('rIdShow').innerText="ID: "+currentUser;var h="";for(var i=0;i<r.items.length;i++){var it=r.items[i];h+='<div class="item"><div><b>'+it.n+'</b><br><span class="small">'+it.d+'</span></div><div style="text-align:right"><b>₹'+it.p+'</b><br><button class="smallbtn" style="background:#ef4444;margin-top:4px" onclick="delItem('+i+')">Delete</button></div></div>';}document.getElementById('menuList').innerHTML=h;}
+function addItem(){var n=document.getElementById('nName').value.trim();var p=document.getElementById('nPrice').value;var d=document.getElementById('nDesc').value.trim()||"Tasty";if(!n||!p){alert("Naam-Daam likho");return;}menus[currentUser].items.push({n:n,p:Number(p),d:d});save();document.getElementById('nName').value="";document.getElementById('nPrice').value="";document.getElementById('nDesc').value="";showMenu();}
+function delItem(i){if(!confirm("Hataye?"))return;menus[currentUser].items.splice(i,1);save();showMenu();}
+function logout(){currentUser=null;showCustomer();}
+refreshSelect(); showCust();
 </script></body></html>
