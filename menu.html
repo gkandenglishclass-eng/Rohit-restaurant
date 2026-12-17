@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Restaurant - QR Menu</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif} body{margin:0;background:#f5f5f5}
+.header{background:#e11d48;color:#fff;padding:16px;text-align:center}
+.header h1{margin:0;font-size:22px}
+.header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:100px}
+.filter{display:flex;gap:8px;padding:12px}
+.filter button{padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.filter button.active{background:#e11d48;color:#fff;border-color:#e11d48}
+.item{display:flex;gap:12px;padding:12px;border-bottom:1px solid #eee;align-items:center}
+.item img{width:80px;height:80px;border-radius:10px;object-fit:cover}
+.item-info{flex:1}.item-info b{font-size:15px}.price{font-weight:bold;margin-top:4px}
+.add-btn{padding:8px 16px;border:1px solid #e11d48;color:#e11d48;background:#fff;border-radius:8px;font-weight:bold;cursor:pointer}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border-radius:50%;font-size:18px;border:1px solid #e11d48;background:#fff;cursor:pointer}
+.qty button:last-child{background:#e11d48;color:#fff}
+.cart-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;padding:12px;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+.cart-bar button{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.admin-link{text-align:center;padding:10px;font-size:13px;color:#888;cursor:pointer}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.btn{padding:12px;background:#111;color:#fff;border:none;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
+.qr-box{text-align:center;padding:16px;background:#f9f9f9;border-radius:12px;margin:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- CUSTOMER VIEW -->
+  <div id="customerView">
+    <div class="header">
+      <h1 id="restName">🍽️ Rohit Restaurant</h1>
+      <p>Deoria | Table No: <span id="tableNo">5</span> | <span onclick="showAdmin()" style="text-decoration:underline;cursor:pointer">Malik Login</span></p>
+    </div>
+    <div style="padding:12px">
+      <input id="search" placeholder="Kya khayega? Search karo - Paneer, Biryani..." oninput="render()">
+    </div>
+    <div class="filter">
+      <button onclick="setFilter('All')" id="fAll" class="active">All</button>
+      <button onclick="setFilter('Veg')" id="fVeg">🟢 Veg</button>
+      <button onclick="setFilter('NonVeg')" id="fNonVeg">🔴 Non-Veg</button>
+    </div>
+    <div id="menuList"></div>
+    <div class="admin-link" onclick="showAdmin()">Restaurant Malik ho? Yaha click karo - Admin Panel</div>
+  </div>
+
+  <!-- ADMIN VIEW -->
+  <div id="adminView" class="hidden" style="padding:16px">
+    <h2>🔐 Malik Admin Panel</h2>
+    <p style="font-size:13px;color:#666">Yaha se Malik menu badal sakta hai. Sab customer ke phone me turant update ho jayega.</p>
+    <label>Restaurant Ka Naam</label>
+    <input id="aRestName" value="Rohit Restaurant">
+    <label>Malik Ka WhatsApp Number (91 ke saath)</label>
+    <input id="aWhats" value="919999999999" placeholder="919876543210">
+    <hr>
+    <h3>Naya Item Add Karo</h3>
+    <input id="aName" placeholder="Item Ka Naam - Paneer Tikka">
+    <input id="aPrice" type="number" placeholder="Price - 180">
+    <select id="aVeg"><option value="true">Veg 🟢</option><option value="false">Non-Veg 🔴</option></select>
+    <input id="aImg" placeholder="Photo Link (na ho to khali chhodo)">
+    <button class="btn" onclick="addItem()">+ Item Add Karo</button>
+    <h3>Abhi Ka Menu</h3>
+    <div id="adminList"></div>
+    <hr>
+    <h3>QR Code Banao</h3>
+    <p style="font-size:13px">Is QR ko print karke Table pe chipka do. Customer scan karte hi menu khul jayega.</p>
+    <label>Table No.</label>
+    <input id="qrTable" value="5">
+    <button class="btn" onclick="makeQR()" style="background:#e11d48">QR Banao</button>
+    <div id="qrBox" class="qr-box hidden">
+      <img id="qrImg" style="width:180px;height:180px">
+      <p id="qrText"></p>
+      <p style="font-size:12px">Screenshot leke print karwa lo</p>
+    </div>
+    <button class="btn" onclick="showCustomer()" style="background:#666">⬅ Customer Menu Pe Wapas</button>
+    <button class="btn" onclick="resetDemo()" style="background:#fff;color:#000;border:1px solid #ddd">Demo Reset Karo</button>
+  </div>
+</div>
+
+<div class="cart-bar hidden" id="cartBar">
+  <button onclick="orderNow()" id="cartBtn">Order Karo</button>
+  <p style="text-align:center;font-size:12px;color:#666;margin:6px 0 0">Order seedha Malik ke WhatsApp pe jayega</p>
+</div>
+
+<script>
+let DEFAULT_MENU = [
+  {id:1,name:"Paneer Butter Masala",price:180,veg:true,img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400"},
+  {id:2,name:"Chicken Curry",price:240,veg:false,img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400"},
+  {id:3,name:"Butter Naan (2 Pc)",price:60,veg:true,img:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400"},
+  {id:4,name:"Veg Biryani",price:150,veg:true,img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400"},
+  {id:5,name:"Chicken Biryani",price:220,veg:false,img:"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400"},
+  {id:6,name:"Cold Drink",price:40,veg:true,img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"},
+];
+let menu = JSON.parse(localStorage.getItem('myMenu') || JSON.stringify(DEFAULT_MENU));
+let restName = localStorage.getItem('restName') || "Rohit Restaurant";
+let whats = localStorage.getItem('whats') || "919999999999";
+let cart = {};
+let filter = "All";
+let urlParams = new URLSearchParams(window.location.search);
+let table = urlParams.get('table') || "5";
+document.getElementById('tableNo').innerText = table;
+document.getElementById('restName').innerText = "🍽️ " + restName;
+
+function save(){ localStorage.setItem('myMenu', JSON.stringify(menu)); localStorage.setItem('restName', restName); localStorage.setItem('whats', whats); }
+function setFilter(f){ filter=f; document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active')); document.getElementById(f==='All'?'fAll':f==='Veg'?'fVeg':'fNonVeg').classList.add('active'); render(); }
+function render(){
+  let q = (document.getElementById('search').value||"").toLowerCase();
+  let list = menu.filter(m => (filter==='All' || (filter==='Veg'&&m.veg) || (filter==='NonVeg'&&!m.veg)) && m.name.toLowerCase().includes(q));
+  document.getElementById('menuList').innerHTML = list.map(m=>`
+    <div class="item">
+      <img src="${m.img||'https://via.placeholder.com/80'}">
+      <div class="item-info"><b>${m.veg?'🟢':'🔴'} ${m.name}</b><div class="price">₹${m.price}</div></div>
+      ${cart[m.id] ? `<div class="qty"><button onclick="changeQty(${m.id},-1)">-</button><b>${cart[m.id]}</b><button onclick="changeQty(${m.id},1)">+</button></div>` : `<button class="add-btn" onclick="changeQty(${m.id},1)">ADD</button>`}
+    </div>`).join('') || '<p style="text-align:center;padding:20px">Koi item nahi mila</p>';
+  let total=0, count=0;
+  Object.entries(cart).forEach(([id,qty])=>{ let it=menu.find(m=>m.id==id); if(it){total+=it.price*qty; count+=qty;}});
+  let bar=document.getElementById('cartBar');
+  if(count>0){ bar.classList.remove('hidden'); document.getElementById('cartBtn').innerText = `${count} Item • ₹${total} - Order Karo`; } else bar.classList.add('hidden');
+  renderAdmin();
+}
+function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; render(); }
+function orderNow(){
+  let total=0, msg=`*Naya Order - ${restName}*%0A%0ATable: ${table}%0A----------------%0A`;
+  Object.entries(cart).forEach(([id,qty])=>{ let it=menu.find(m=>m.id==id); msg+=`${it.name} x ${qty} = Rs.${it.price*qty}%0A`; total+=it.price*qty; });
+  msg+=`----------------%0A*Total: Rs.${total}*`;
+  window.open(`https://wa.me/${whats}?text=${msg}`,"_blank");
+  alert("Order Malik ke WhatsApp pe chala gaya! ✅");
+  cart={}; render();
+}
+function showAdmin(){ let p=prompt("Malik Password daalo (Demo Password: 1234)"); if(p==="1234"){ document.getElementById('customerView').classList.add('hidden'); document.getElementById('adminView').classList.remove('hidden'); document.getElementById('aRestName').value=restName; document.getElementById('aWhats').value=whats; document.getElementById('cartBar').classList.add('hidden'); } else if(p!==null) alert("Galat Password! Demo me 1234 hai"); }
+function showCustomer(){ document.getElementById('adminView').classList.add('hidden'); document.getElementById('customerView').classList.remove('hidden'); restName=document.getElementById('aRestName').value||restName; whats=document.getElementById('aWhats').value||whats; document.getElementById('restName').innerText="🍽️ "+restName; save(); render(); }
+function addItem(){
+  let n=document.getElementById('aName').value, pr=document.getElementById('aPrice').value;
+  if(!n||!pr) return alert("Naam aur Price to daalo");
+  menu.push({id:Date.now(), name:n, price:parseInt(pr), veg:document.getElementById('aVeg').value==="true", img:document.getElementById('aImg').value||"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400"});
+  document.getElementById('aName').value=""; document.getElementById('aPrice').value=""; save(); render(); alert("Item Add Ho Gaya ✅");
+}
+function renderAdmin(){
+  document.getElementById('adminList').innerHTML = menu.map(m=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>${m.veg?'🟢':'🔴'} ${m.name} - ₹${m.price}</span><span onclick="delItem(${m.id})" style="color:red;cursor:pointer">Delete ❌</span></div>`).join('');
+}
+function delItem(id){ menu=menu.filter(m=>m.id!==id); save(); render(); }
+function makeQR(){
+  let t=document.getElementById('qrTable').value||"5";
+  let link = window.location.href.split('?')[0] + "?table=" + t;
+  // Is demo me link file ka hoga, real me domain aayega
+  let qrLink = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(link);
+  document.getElementById('qrImg').src = qrLink;
+  document.getElementById('qrText').innerText = "Table " + t + " - " + link;
+  document.getElementById('qrBox').classList.remove('hidden');
+}
+function resetDemo(){ localStorage.clear(); location.reload(); }
+render();
+</script>
+</body>
+</html>
