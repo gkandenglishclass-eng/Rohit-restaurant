@@ -11,10 +11,11 @@
 <div id="cartBox" class="hide"><hr><b>🛒 Tumhara Order:</b><div id="cartList" class="small"></div><b id="total"></b><br><br><button class="green" onclick="orderWA()">WHATSAPP PE ORDER BHEJO</button></div>
 <hr>
 <button class="linkbtn" onclick="showSignup()">➕ Apna Restaurant Jodo - Naya Malik Yaha Click Karo</button><br>
-<button class="linkbtn" style="color:#64748b" onclick="showLogin()">Malik ho? Login Karo →</button>
+<button class="linkbtn" style="color:#64748b" onclick="showLogin()">Malik ho? Login Karo →</button><br>
+<button class="linkbtn" style="color:#ef4444;font-size:12px" onclick="resetAll()">⚠️ Agar list khaali dikhe to yaha click karo - Reset</button>
 </div>
 
-<div class="box hide" id="signupBox"><h2 class="center" style="margin:0">Apna Restaurant Jodo</h2><p class="small center">2 minute me tumhara alag Menu ban jayega. Koi dusra tumhara data nahi dekhega.</p>
+<div class="box hide" id="signupBox"><h2 class="center" style="margin:0">Apna Restaurant Jodo</h2><p class="small center">2 minute me tumhara alag Menu ban jayega.</p>
 <input id="sName" placeholder="Restaurant ka Naam - jaise Patel Dhaba">
 <input id="sId" placeholder="Apni ID banao - jaise patel">
 <input id="sWa" placeholder="WhatsApp Number - jaise 919876543210">
@@ -26,14 +27,4 @@
 <div class="box hide" id="mainBox"><div style="display:flex;justify-content:space-between"><div><b id="rName" style="font-size:20px"></b><br><span class="small" id="rIdShow"></span></div><button class="smallbtn grey" onclick="logout()">Logout</button></div><hr><div id="menuList"></div><h3>➕ Naya Item Jodo</h3><input id="nName" placeholder="Naam"><input id="nPrice" type="number" placeholder="Daam"><input id="nDesc" placeholder="Detail"><button class="green" onclick="addItem()">JODO</button><br><br><button class="grey" onclick="showCustomer()">Customer Wala Menu Dekho</button></div>
 
 <script>
-let menus={rohit:{name:"Rohit Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Paneer Butter Masala",p:180,d:"Creamy"},{n:"Chicken Curry",p:240,d:"Spicy"}]},sharma:{name:"Sharma Dhaba",wa:"919000000000",pass:"1234",items:[{n:"Dal Fry",p:120,d:"Desi Ghee"}]},gupta:{name:"Gupta Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Chole Bhature",p:110,d:"Delhi Style"}]}};
-let saved=localStorage.getItem('all_menus_final'); if(saved){try{menus=JSON.parse(saved)}catch(e){}}
-let cart=[]; let currentUser=null; let custId='rohit';
-function save(){localStorage.setItem('all_menus_final',JSON.stringify(menus)); refreshSelect();}
-function refreshSelect(){let s=document.getElementById('restSelect'); s.innerHTML=""; Object.keys(menus).forEach(k=>{let o=document.createElement('option'); o.value=k; o.text=menus[k].name; s.appendChild(o);}); s.value=custId;}
-function changeRest(){custId=document.getElementById('restSelect').value; cart=[]; showCust();}
-function showCustomer(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('custBox').classList.remove('hide');showCust();}
-function showLogin(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('loginBox').classList.remove('hide');}
-function showSignup(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('signupBox').classList.remove('hide');}
-function signup(){let name=document.getElementById('sName').value.trim();let id=document.getElementById('sId').value.toLowerCase().trim().replace(/\s/g,'');let wa=document.getElementById('sWa').value.trim();let ps=document.getElementById('sPass').value.trim();if(!name||!id||!ps){alert("Naam, ID, Password teeno likho");return;}if(menus[id]){alert("Ye ID pehle se hai");return;}menus[id]={name:name,wa:wa||"919000000000",pass:ps,items:[{n:"Sample Item - Ise Delete Karke Apna Jodo",p:99,d:"Apna Menu Yaha Se Badlo"}]};save();custId=id;currentUser=id;alert("Ho gaya! '"+name+"' ban gaya. Ab apna Menu jodo.");document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('mainBox').classList.remove('hide');showMenu();}
-function showCust(){let m=menus[custId]; if(!m){custId=Object.keys(menus)[0]; m=menus[custId];} refreshSelect(); document.getElementById('topName').innerText=m.name.toUpperCase();document.getElementById('custName').innerText=m.name;let h="";m.items.forEach((it,i)=>
+let defaultMenus={rohit:{name:"Rohit Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Paneer Butter Masala
