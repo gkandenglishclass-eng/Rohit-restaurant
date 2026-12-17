@@ -1,104 +1,39 @@
-
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rohit Menu - Malik Login</title>
-<style>
-*{box-sizing:border-box;font-family:Arial} body{margin:0;background:#fff7ed}
-.top{background:#ea580c;color:white;padding:14px;text-align:center;font-size:22px;font-weight:bold}
-.box{max-width:420px;margin:20px auto;background:white;padding:20px;border-radius:14px;box-shadow:0 4px 20px #0001}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-button{width:100%;padding:12px;background:#ea580c;color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
-button.green{background:#16a34a} button.grey{background:#64748b}
-.item{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}
-.small{font-size:13px;color:#666} .hide{display:none}
-.tag{background:#ffedd5;color:#9a3412;padding:3px 8px;border-radius:20px;font-size:12px}
-</style>
-</head>
-<body>
-<div class="top">🍽️ ROHIT MENU SYSTEM <div style="font-size:13px;font-weight:normal">Har Restaurant Ka Alag Login - Alag Menu</div></div>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu - Ek Link Sab Restaurant</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff7ed}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;font-size:22px;font-weight:bold}.box{max-width:430px;margin:14px auto;background:#fff;padding:16px;border-radius:14px;box-shadow:0 4px 20px #0001}select,input{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}button{width:100%;padding:12px;background:#ea580c;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer}button.green{background:#16a34a}button.grey{background:#64748b}button.blue{background:#2563eb}button.smallbtn{width:auto;padding:6px 12px}.item{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.small{font-size:13px;color:#666}.hide{display:none}.center{text-align:center}.linkbtn{background:none;color:#2563eb;font-size:14px;text-decoration:underline;padding:6px}</style></head>
+<body><div class="top">🍽️ <span id="topName">MENU</span><div style="font-size:12px;font-weight:normal">Ek Link - Kitne Bhi Restaurant - Alag Alag Login</div></div>
 
-<!-- LOGIN -->
-<div class="box" id="loginBox">
-<h2 style="text-align:center;margin:0">Malik Login</h2>
-<p class="small" style="text-align:center">Apni ID se login karo, dusra koi tumhara data nahi dekh payega.</p>
-<input id="uid" placeholder="Restaurant ID - jaise: rohit">
-<input id="pass" type="password" placeholder="Password - 1234">
-<button onclick="login()">LOGIN KARO</button>
-<div style="background:#f1f5f9;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.7">
-<b>Demo ke liye try karo:</b><br>
-• ID: <b>rohit</b> / Pass: <b>1234</b> - Rohit Restaurant<br>
-• ID: <b>sharma</b> / Pass: <b>1234</b> - Sharma Dhaba<br>
-• ID: <b>gupta</b> / Pass: <b>1234</b> - Gupta Restaurant
-</div>
-</div>
-
-<!-- MAIN -->
-<div class="box hide" id="mainBox">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div><b id="rName" style="font-size:20px"></b><br><span class="small" id="rIdShow"></span></div>
-<button style="width:auto;padding:8px 14px" class="grey" onclick="logout()">Logout</button>
-</div>
+<div class="box" id="custBox">
+<label class="small"><b>Restaurant Chunno:</b></label>
+<select id="restSelect" onchange="changeRest()"></select>
+<h2 id="custName" style="margin:8px 0 2px"></h2><p class="small" style="margin:0">Menu se chunno, WhatsApp pe order jayega.</p>
+<div id="custList"></div>
+<div id="cartBox" class="hide"><hr><b>🛒 Tumhara Order:</b><div id="cartList" class="small"></div><b id="total"></b><br><br><button class="green" onclick="orderWA()">WHATSAPP PE ORDER BHEJO</button></div>
 <hr>
-<div id="menuList"></div>
-<h3>➕ Naya Item Jodo (Sirf Tumhara Menu Badlega)</h3>
-<input id="nName" placeholder="Item ka naam - jaise Paneer">
-<input id="nPrice" type="number" placeholder="Daam - jaise 180">
-<input id="nDesc" placeholder="Detail - jaise Spicy, Tasty">
-<button class="green" onclick="addItem()">MENU ME JODO</button>
-<p class="small" style="text-align:center;margin-top:12px">Ye data sirf isi phone/browser me save hoga. Dusre malik ko nahi dikhega.</p>
+<button class="linkbtn" onclick="showSignup()">➕ Apna Restaurant Jodo - Naya Malik Yaha Click Karo</button><br>
+<button class="linkbtn" style="color:#64748b" onclick="showLogin()">Malik ho? Login Karo →</button>
 </div>
+
+<div class="box hide" id="signupBox"><h2 class="center" style="margin:0">Apna Restaurant Jodo</h2><p class="small center">2 minute me tumhara alag Menu ban jayega. Koi dusra tumhara data nahi dekhega.</p>
+<input id="sName" placeholder="Restaurant ka Naam - jaise Patel Dhaba">
+<input id="sId" placeholder="Apni ID banao - jaise patel">
+<input id="sWa" placeholder="WhatsApp Number - jaise 919876543210">
+<input id="sPass" type="password" placeholder="Password banao">
+<button class="blue" onclick="signup()">MERA RESTAURANT BANAO</button><br><br><button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
+
+<div class="box hide" id="loginBox"><h2 class="center" style="margin:0">Malik Login</h2><input id="uid" placeholder="Tumhari ID"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><br><br><button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
+
+<div class="box hide" id="mainBox"><div style="display:flex;justify-content:space-between"><div><b id="rName" style="font-size:20px"></b><br><span class="small" id="rIdShow"></span></div><button class="smallbtn grey" onclick="logout()">Logout</button></div><hr><div id="menuList"></div><h3>➕ Naya Item Jodo</h3><input id="nName" placeholder="Naam"><input id="nPrice" type="number" placeholder="Daam"><input id="nDesc" placeholder="Detail"><button class="green" onclick="addItem()">JODO</button><br><br><button class="grey" onclick="showCustomer()">Customer Wala Menu Dekho</button></div>
 
 <script>
-let currentUser = null;
-let menus = {
-  rohit: {name:"Rohit Restaurant", items:[{n:"Paneer Butter Masala",p:180,d:"Creamy, Tasty"},{n:"Chicken Curry",p:240,d:"Spicy"},{n:"Veg Biryani",p:140,d:"Dum Biryani"}]},
-  sharma: {name:"Sharma Dhaba", items:[{n:"Dal Fry",p:120,d:"Desi Ghee"},{n:"Aloo Paratha",p:80,d:"Dahi ke saath"}]},
-  gupta: {name:"Gupta Restaurant", items:[{n:"Chole Bhature",p:110,d:"Delhi Style"},{n:"Dosa",p:90,d:"Crispy"}]}
-};
-// Local me save hua data wapas lao
-let saved = localStorage.getItem('all_menus_v1');
-if(saved){ try{ menus = JSON.parse(saved); }catch(e){} }
-
-function login(){
-  let u = document.getElementById('uid').value.toLowerCase().trim();
-  let p = document.getElementById('pass').value.trim();
-  if(p!=="1234"){ alert("Galat Password! Demo me 1234 hai"); return; }
-  if(!menus[u]){ alert("Ye ID nahi mili. rohit / sharma / gupta try karo"); return; }
-  currentUser = u;
-  document.getElementById('loginBox').classList.add('hide');
-  document.getElementById('mainBox').classList.remove('hide');
-  showMenu();
-}
-function showMenu(){
-  let r = menus[currentUser];
-  document.getElementById('rName').innerText = r.name;
-  document.getElementById('rIdShow').innerText = "ID: "+currentUser+" | Sirf tum dekh sakte ho";
-  let html = "";
-  r.items.forEach((it,i)=>{
-    html += `<div class="item"><div><b>${it.n}</b><br><span class="small">${it.d}</span></div><div style="text-align:right"><b>₹${it.p}</b><br><button style="width:auto;padding:5px 10px;background:#ef4444;font-size:12px;margin-top:4px" onclick="delItem(${i})">Delete</button></div></div>`;
-  });
-  document.getElementById('menuList').innerHTML = html;
-}
-function addItem(){
-  let n=document.getElementById('nName').value.trim();
-  let p=document.getElementById('nPrice').value;
-  let d=document.getElementById('nDesc').value.trim()||"Tasty";
-  if(!n||!p){ alert("Naam aur Daam likho"); return; }
-  menus[currentUser].items.push({n:n,p:Number(p),d:d});
-  localStorage.setItem('all_menus_v1', JSON.stringify(menus));
-  document.getElementById('nName').value=""; document.getElementById('nPrice').value=""; document.getElementById('nDesc').value="";
-  showMenu();
-}
-function delItem(i){
-  if(!confirm("Hatana hai?")) return;
-  menus[currentUser].items.splice(i,1);
-  localStorage.setItem('all_menus_v1', JSON.stringify(menus));
-  showMenu();
-}
-function logout(){ currentUser=null; document.getElementById('mainBox').classList.add('hide'); document.getElementById('loginBox').classList.remove('hide'); }
-</script>
-</body>
-</html>  
+let menus={rohit:{name:"Rohit Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Paneer Butter Masala",p:180,d:"Creamy"},{n:"Chicken Curry",p:240,d:"Spicy"}]},sharma:{name:"Sharma Dhaba",wa:"919000000000",pass:"1234",items:[{n:"Dal Fry",p:120,d:"Desi Ghee"}]},gupta:{name:"Gupta Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Chole Bhature",p:110,d:"Delhi Style"}]}};
+let saved=localStorage.getItem('all_menus_final'); if(saved){try{menus=JSON.parse(saved)}catch(e){}}
+let cart=[]; let currentUser=null; let custId='rohit';
+function save(){localStorage.setItem('all_menus_final',JSON.stringify(menus)); refreshSelect();}
+function refreshSelect(){let s=document.getElementById('restSelect'); s.innerHTML=""; Object.keys(menus).forEach(k=>{let o=document.createElement('option'); o.value=k; o.text=menus[k].name; s.appendChild(o);}); s.value=custId;}
+function changeRest(){custId=document.getElementById('restSelect').value; cart=[]; showCust();}
+function showCustomer(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('custBox').classList.remove('hide');showCust();}
+function showLogin(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('loginBox').classList.remove('hide');}
+function showSignup(){document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('signupBox').classList.remove('hide');}
+function signup(){let name=document.getElementById('sName').value.trim();let id=document.getElementById('sId').value.toLowerCase().trim().replace(/\s/g,'');let wa=document.getElementById('sWa').value.trim();let ps=document.getElementById('sPass').value.trim();if(!name||!id||!ps){alert("Naam, ID, Password teeno likho");return;}if(menus[id]){alert("Ye ID pehle se hai");return;}menus[id]={name:name,wa:wa||"919000000000",pass:ps,items:[{n:"Sample Item - Ise Delete Karke Apna Jodo",p:99,d:"Apna Menu Yaha Se Badlo"}]};save();custId=id;currentUser=id;alert("Ho gaya! '"+name+"' ban gaya. Ab apna Menu jodo.");document.querySelectorAll('.box').forEach(b=>b.classList.add('hide'));document.getElementById('mainBox').classList.remove('hide');showMenu();}
+function showCust(){let m=menus[custId]; if(!m){custId=Object.keys(menus)[0]; m=menus[custId];} refreshSelect(); document.getElementById('topName').innerText=m.name.toUpperCase();document.getElementById('custName').innerText=m.name;let h="";m.items.forEach((it,i)=>
