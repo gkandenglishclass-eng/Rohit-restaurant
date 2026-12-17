@@ -1,30 +1,25 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menu - Ek Link Sab Restaurant</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff7ed}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;font-size:22px;font-weight:bold}.box{max-width:430px;margin:14px auto;background:#fff;padding:16px;border-radius:14px;box-shadow:0 4px 20px #0001}select,input{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}button{width:100%;padding:12px;background:#ea580c;color:#fff;border:0;border-radius:10px;font-weight:bold;cursor:pointer}button.green{background:#16a34a}button.grey{background:#64748b}button.blue{background:#2563eb}button.smallbtn{width:auto;padding:6px 12px}.item{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.small{font-size:13px;color:#666}.hide{display:none}.center{text-align:center}.linkbtn{background:none;color:#2563eb;font-size:14px;text-decoration:underline;padding:6px}</style></head>
-<body><div class="top">🍽️ <span id="topName">MENU</span><div style="font-size:12px;font-weight:normal">Ek Link - Kitne Bhi Restaurant - Alag Alag Login</div></div>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test</title>
+<style>body{font-family:Arial;background:#fff7ed;margin:0}.top{background:#ea580c;color:#fff;padding:14px;text-align:center;font-size:22px}.box{max-width:400px;margin:15px auto;background:#fff;padding:16px;border-radius:12px}button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer}.blue{background:#2563eb}.grey{background:#64748b}.green{background:#16a34a}.item{background:#fff7ed;padding:12px;border-radius:10px;margin:8px 0}.hide{display:none}input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}</style></head>
+<body><div class="top">🍽️ MENU - TEST</div>
 
-<div class="box" id="custBox">
-<label class="small"><b>Restaurant Chunno:</b></label>
-<select id="restSelect" onchange="changeRest()"></select>
-<h2 id="custName" style="margin:8px 0 2px"></h2><p class="small" style="margin:0">Menu se chunno, WhatsApp pe order jayega.</p>
-<div id="custList"></div>
-<div id="cartBox" class="hide"><hr><b>🛒 Tumhara Order:</b><div id="cartList" class="small"></div><b id="total"></b><br><br><button class="green" onclick="orderWA()">WHATSAPP PE ORDER BHEJO</button></div>
-<hr>
-<button class="linkbtn" onclick="showSignup()">➕ Apna Restaurant Jodo - Naya Malik Yaha Click Karo</button><br>
-<button class="linkbtn" style="color:#64748b" onclick="showLogin()">Malik ho? Login Karo →</button><br>
-<button class="linkbtn" style="color:#ef4444;font-size:12px" onclick="resetAll()">⚠️ Agar list khaali dikhe to yaha click karo - Reset</button>
+<div class="box" id="page1">
+<h2 id="rname">Rohit Restaurant</h2>
+<select id="sel" onchange="changeR()"><option value="rohit">Rohit Restaurant</option><option value="sharma">Sharma Dhaba</option><option value="gupta">Gupta Restaurant</option></select>
+<div id="list"></div>
+<button class="blue" onclick="go2()">➕ APNA RESTAURANT JODO - CLICK KARO</button>
+<button class="grey" onclick="go3()">MALIK HO? LOGIN KARO</button>
 </div>
 
-<div class="box hide" id="signupBox"><h2 class="center" style="margin:0">Apna Restaurant Jodo</h2><p class="small center">2 minute me tumhara alag Menu ban jayega.</p>
-<input id="sName" placeholder="Restaurant ka Naam - jaise Patel Dhaba">
-<input id="sId" placeholder="Apni ID banao - jaise patel">
-<input id="sWa" placeholder="WhatsApp Number - jaise 919876543210">
-<input id="sPass" type="password" placeholder="Password banao">
-<button class="blue" onclick="signup()">MERA RESTAURANT BANAO</button><br><br><button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
+<div class="box hide" id="page2"><h2>Naya Restaurant Jodo</h2><input placeholder="Naam - Patel Dhaba"><input placeholder="ID - patel"><button class="blue" onclick="alert('Ban gaya! Abhi test hai')">BANAO</button><button class="grey" onclick="go1()">WAPAS</button></div>
 
-<div class="box hide" id="loginBox"><h2 class="center" style="margin:0">Malik Login</h2><input id="uid" placeholder="Tumhari ID"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><br><br><button class="grey" onclick="showCustomer()">← Wapas Menu Pe</button></div>
-
-<div class="box hide" id="mainBox"><div style="display:flex;justify-content:space-between"><div><b id="rName" style="font-size:20px"></b><br><span class="small" id="rIdShow"></span></div><button class="smallbtn grey" onclick="logout()">Logout</button></div><hr><div id="menuList"></div><h3>➕ Naya Item Jodo</h3><input id="nName" placeholder="Naam"><input id="nPrice" type="number" placeholder="Daam"><input id="nDesc" placeholder="Detail"><button class="green" onclick="addItem()">JODO</button><br><br><button class="grey" onclick="showCustomer()">Customer Wala Menu Dekho</button></div>
+<div class="box hide" id="page3"><h2>Malik Login</h2><input placeholder="ID"><input placeholder="Password"><button class="green" onclick="alert('Login ho gaya!')">LOGIN</button><button class="grey" onclick="go1()">WAPAS</button></div>
 
 <script>
-let defaultMenus={rohit:{name:"Rohit Restaurant",wa:"919000000000",pass:"1234",items:[{n:"Paneer Butter Masala
+function go1(){document.getElementById('page1').classList.remove('hide');document.getElementById('page2').classList.add('hide');document.getElementById('page3').classList.add('hide');}
+function go2(){document.getElementById('page1').classList.add('hide');document.getElementById('page2').classList.remove('hide');document.getElementById('page3').classList.add('hide');}
+function go3(){document.getElementById('page1').classList.add('hide');document.getElementById('page2').classList.add('hide');document.getElementById('page3').classList.remove('hide');}
+var data={rohit:["Paneer Butter Masala - ₹180","Chicken Curry - ₹240"],sharma:["Dal Fry - ₹120","Aloo Paratha - ₹80"],gupta:["Chole Bhature - ₹110"]};
+function changeR(){var v=document.getElementById('sel').value;var names={rohit:"Rohit Restaurant",sharma:"Sharma Dhaba",gupta:"Gupta Restaurant"};document.getElementById('rname').innerText=names[v];var h="";for(var i=0;i<data[v].length;i++){h+='<div class="item">'+data[v][i]+'</div>';}document.getElementById('list').innerHTML=h;}
+changeR();
+</script></body></html>
